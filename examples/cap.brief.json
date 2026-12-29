@@ -1,0 +1,54 @@
+{
+  "version": "1.0",
+  "task": "adapt",
+  "goal": "让同一图形在棉帽和帆布袋上保持辨识度",
+  "brand": {
+    "name": "环屿",
+    "sector": "户外用品",
+    "audience": "周末徒步者"
+  },
+  "applications": [
+    {
+      "scene": "棉帽正面",
+      "material": "斜纹棉",
+      "process": "平绣",
+      "size": {
+        "width": 38,
+        "unit": "mm"
+      }
+    },
+    {
+      "scene": "帆布袋丝印"
+    }
+  ],
+  "visual": {
+    "qualities": [
+      "清爽",
+      "轻快"
+    ],
+    "colors": [
+      "墨绿",
+      "米白"
+    ]
+  },
+  "iteration": {
+    "base": "examples/orbit.svg",
+    "keep": [
+      "整体轮廓"
+    ],
+    "change": [
+      "调整视觉重心并给出简版建议"
+    ]
+  },
+  "delivery": {
+    "count": 2,
+    "formats": [
+      "SVG",
+      "PNG"
+    ],
+    "previews": [
+      "两种商品正面对照"
+    ]
+  },
+  "similarity": "skip"
+}

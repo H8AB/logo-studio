@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "task": "explore",
+  "goal": "把层叠山势藏进字标，保留中文阅读顺序",
+  "brand": {
+    "name": "山间序",
+    "sector": "茶叶礼盒",
+    "audience": "偏爱安静设计的茶客"
+  },
+  "applications": [
+    {
+      "scene": "礼盒烫印",
+      "material": "未涂布纸",
+      "size": {
+        "width": 55,
+        "unit": "mm"
+      }
+    },
+    {
+      "scene": "罐身弧面标签"
+    }
+  ],
+  "visual": {
+    "qualities": [
+      "克制",
+      "东方",
+      "安静"
+    ],
+    "ideas": [
+      "折痕",
+      "层叠山势"
+    ],
+    "avoid": [
+      "泛用山水插画"
+    ]
+  },
+  "delivery": {
+    "count": 3,
+    "formats": [
+      "SVG",
+      "PNG"
+    ],
+    "previews": [
+      "主场景等比例对照"
+    ]
+  },
+  "similarity": "unspecified"
+}

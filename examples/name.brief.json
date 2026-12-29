@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "task": "explore",
+  "goal": "用三个汉字形成可读的签名字标，兼顾深浅照片",
+  "brand": {
+    "name": "林知夏",
+    "sector": "个人摄影品牌",
+    "audience": "摄影委托人"
+  },
+  "applications": [
+    {
+      "scene": "作品水印",
+      "material": "照片",
+      "size": {
+        "width": 160,
+        "unit": "px"
+      }
+    },
+    {
+      "scene": "名片压印"
+    }
+  ],
+  "visual": {
+    "qualities": [
+      "自然",
+      "疏朗",
+      "个性"
+    ],
+    "ideas": [
+      "光影",
+      "姓名"
+    ],
+    "avoid": [
+      "相机轮廓",
+      "不可辨识连笔"
+    ]
+  },
+  "delivery": {
+    "count": 3,
+    "formats": [
+      "SVG",
+      "PNG"
+    ],
+    "previews": [
+      "主场景等比例对照"
+    ]
+  },
+  "similarity": "unspecified"
+}

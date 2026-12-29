@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "task": "explore",
+  "goal": "用首字母与负空间建立单色识别",
+  "brand": {
+    "name": "ORIVA",
+    "sector": "精密五金",
+    "audience": "器具收藏者"
+  },
+  "applications": [
+    {
+      "scene": "钥匙扣激光雕刻",
+      "material": "拉丝钢",
+      "size": {
+        "width": 9,
+        "unit": "mm"
+      }
+    },
+    {
+      "scene": "黑白说明书"
+    }
+  ],
+  "visual": {
+    "qualities": [
+      "凝练",
+      "精确"
+    ],
+    "ideas": [
+      "O",
+      "榫接"
+    ],
+    "avoid": [
+      "高光渐变",
+      "极细线"
+    ]
+  },
+  "delivery": {
+    "count": 3,
+    "formats": [
+      "SVG",
+      "PNG"
+    ],
+    "previews": [
+      "主场景等比例对照"
+    ]
+  },
+  "similarity": "unspecified"
+}

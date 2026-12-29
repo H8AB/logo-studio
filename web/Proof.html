@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:">
+<title>标志预览台 · Logo 设计工作室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#153c34;font:15px/1.6 system-ui,sans-serif}main{width:min(1100px,92vw);margin:26px auto}nav,header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}nav{border-bottom:1px solid #cad4ca;padding-bottom:16px;letter-spacing:1px}a{color:inherit}h1{font-size:clamp(26px,4vw,38px);margin:0}header{margin:28px 0 20px}p{margin:5px 0;color:#5d6f66}label.file,button{display:inline-block;background:#174c3f;color:white;padding:10px 17px;border-radius:10px;cursor:pointer;border:none;font:inherit}button{background:#e2ebdf;color:#153c34}input[type=file]{position:absolute;width:1px;height:1px;opacity:0}label:focus-within{outline:2px solid #85a89d}article{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}figure{margin:0;position:relative;border-radius:16px;display:grid;place-items:center;background:#fff;aspect-ratio:1.1;overflow:hidden}figcaption{position:absolute;left:16px;top:12px;font-size:13px}figure:nth-child(2){background:#182328;color:#fff}figure:last-child{background:#e4eadf}figure img{width:60%;aspect-ratio:1;object-fit:contain}figure:last-child img{border-radius:50%;background:white}section{background:white;border-radius:16px;margin-top:14px;padding:20px 26px;justify-content:space-around}section span{text-align:center;display:grid;place-items:center;gap:6px;font-size:13px}section img{object-fit:contain}footer{margin:16px 0;color:#42564c;font-size:14px}input{accent-color:#174c3f}article.axis figure::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,transparent calc(50% - .5px),#c46946 50%,transparent calc(50% + .5px)),linear-gradient(transparent calc(50% - .5px),#c46946 50%,transparent calc(50% + .5px))}#name{overflow-wrap:anywhere}section b{margin-right:auto}.hint{font-size:13px}@media(max-width:620px){article{grid-template-columns:1fr 1fr}figure{aspect-ratio:0.9}figure:last-child{grid-column:1/-1;aspect-ratio:2}figure:last-child img{width:38%}section b{width:100%}section{padding:16px;gap:10px}figcaption{top:6px;left:10px}}
+</style>
+<main><nav><b>Logo 设计工作室</b><a href="Studio.html">设计需求 ↗</a></nav>
+<header><div><h1>标志预览台</h1><p>先看轮廓，再看字标缩小时哪些细节会消失。</p></div>
+<div><label class="file">选择本地图稿<input type="file" id="source" accept=".svg,.png,.jpg,.jpeg,.webp"></label> <button id="reset">恢复示例</button></div></header>
+<footer><span id="name" role="status"></span><label><input id="axis" type="checkbox"> 显示几何中线</label></footer>
+<article><figure><img alt="浅底"><figcaption>浅底</figcaption></figure><figure><img alt="深底"><figcaption>深底</figcaption></figure><figure><img alt="圆形"><figcaption>圆形裁切</figcaption></figure></article>
+<section id="sizes"><b>小尺寸表现</b></section>
+<footer class="hint">本机预览，不上传文件。支持 SVG、PNG、JPG 和 WebP。建议使用透明底图稿。<span>尺寸使用 CSS 像素</span></footer></main>
+<script>
+const $=id=>document.getElementById(id)
+for(const i of [16,24,32,48,64,96]){
+ const s=document.createElement('span'),m=new Image(i,i);m.alt=i+' px';s.append(m,i+' px');$('sizes').append(s)
+}
+let active='',seq=0
+function show(file){
+ const n=++seq,img=new Image(),url=URL.createObjectURL(file)
+ img.onload=()=>{if(n!==seq){URL.revokeObjectURL(url);return}
+ if(active)URL.revokeObjectURL(active);active=url
+ document.querySelectorAll('img').forEach(m=>m.src=url)
+ $('name').textContent=file.name||'环屿  /  虚构示例'}
+ img.onerror=()=>{URL.revokeObjectURL(url);if(n===seq)$('name').textContent='无法读取此文件，请换一张图。'}
+ img.src=url
+}
+$('source').onchange=e=>{if(e.target.files[0])show(e.target.files[0])}
+$('axis').onchange=e=>document.querySelector('article').classList.toggle('axis',e.target.checked)
+$('reset').onclick=()=>{$('source').value='';show(new Blob(["<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"512\" height=\"512\" viewBox=\"0 0 512 512\">\n<title>\u73af\u5c7f \u00b7 \u865a\u6784\u9879\u76ee</title>\n<g fill=\"#257869\">\n<path d=\"M76 256a180 180 0 0 1 342-78L191 352l-41-54 172-132A112 112 0 0 0 145 244l-62 48q-7-13-7-36Z\"/>\n<path d=\"M436 256a180 180 0 0 1-342 78l227-174 41 54-172 132a112 112 0 0 0 177-78l62-48q7 13 7 36Z\"/>\n</g></svg>\n"],{type:'image/svg+xml'}))}
+$('reset').click()
+</script></html>

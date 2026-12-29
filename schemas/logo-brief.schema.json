@@ -1,0 +1,417 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Logo 设计需求",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "task": {
+      "type": "string",
+      "enum": [
+        "explore",
+        "refine",
+        "adapt",
+        "audit",
+        "finalize"
+      ]
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "希望设计解决的主要问题。"
+    },
+    "brand": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "精确保留拼写和大小写。图形探索可不填。"
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "letters": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "sector": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "offer": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "positioning": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "market": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "story": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false
+    },
+    "applications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "具体场景或商品，首项为主要应用。"
+          },
+          "process": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "如印刷、雕刻、喷涂、屏幕或其他方式。"
+          },
+          "material": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "background": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "size": {
+            "type": "object",
+            "properties": {
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "mm",
+                  "cm",
+                  "m",
+                  "px",
+                  "in",
+                  "pt"
+                ]
+              }
+            },
+            "required": [
+              "unit"
+            ],
+            "additionalProperties": false,
+            "anyOf": [
+              {
+                "required": [
+                  "width"
+                ]
+              },
+              {
+                "required": [
+                  "height"
+                ]
+              }
+            ]
+          },
+          "position": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "viewing": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "scene"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "visual": {
+      "type": "object",
+      "properties": {
+        "forms": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "qualities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "ideas": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "avoid": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "avoid_colors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "monochrome": {
+          "type": "boolean"
+        },
+        "typography": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "style_case": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "用户明确指定的可用样例。"
+        }
+      },
+      "additionalProperties": false
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "description": "本地文件、网址或可识别的已有方案名。"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "base",
+              "inspiration",
+              "avoid",
+              "context"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "source",
+          "role"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "iteration": {
+      "type": "object",
+      "properties": {
+        "base": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "keep": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "change": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "feedback": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "base"
+      ],
+      "additionalProperties": false
+    },
+    "delivery": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "formats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "previews": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "locale": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "structured": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "similarity": {
+      "type": "string",
+      "enum": [
+        "unspecified",
+        "public_search",
+        "skip"
+      ]
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "minItems": 0
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "task",
+    "goal",
+    "applications"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "task": {
+            "enum": [
+              "refine",
+              "adapt",
+              "audit",
+              "finalize"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "iteration"
+        ]
+      }
+    }
+  ],
+  "description": "交互式需求。首项应用优先。探索允许无品牌名；已有方案的任务须用 iteration.base 指明基准。"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Logo 设计工作室"
+  short_description: "设计品牌与商品标志，从创意提案到包装、数字界面、标牌和实物打样"
+  default_prompt: "用 $logo-studio 为我的品牌设计 Logo，先按最重要的使用场景给出几款可比较的视觉方案。"

@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "task": "explore",
+  "goal": "做无字图标，裁成圆形后仍一眼可认",
+  "brand": {
+    "name": "微径",
+    "sector": "路线记录应用",
+    "audience": "城市骑行者"
+  },
+  "applications": [
+    {
+      "scene": "手机应用图标",
+      "material": "屏幕",
+      "size": {
+        "width": 48,
+        "unit": "px"
+      }
+    },
+    {
+      "scene": "网站页签 16 px"
+    }
+  ],
+  "visual": {
+    "qualities": [
+      "清晰",
+      "轻快",
+      "可靠"
+    ],
+    "ideas": [
+      "路径",
+      "转角"
+    ],
+    "avoid": [
+      "定位图钉",
+      "密集文字"
+    ]
+  },
+  "delivery": {
+    "count": 3,
+    "formats": [
+      "SVG",
+      "PNG"
+    ],
+    "previews": [
+      "主场景等比例对照"
+    ]
+  },
+  "similarity": "unspecified"
+}

@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "task": "explore",
+  "goal": "让人隔着街道也能识别活动入口",
+  "brand": {
+    "name": "向野",
+    "sector": "城市户外社群",
+    "audience": "跑步爱好者"
+  },
+  "applications": [
+    {
+      "scene": "户外入口导视",
+      "material": "喷绘布",
+      "size": {
+        "width": 1.2,
+        "unit": "m"
+      }
+    },
+    {
+      "scene": "志愿者背心"
+    }
+  ],
+  "visual": {
+    "qualities": [
+      "明快",
+      "有方向感"
+    ],
+    "ideas": [
+      "同行",
+      "步幅"
+    ],
+    "avoid": [
+      "复杂背景"
+    ]
+  },
+  "delivery": {
+    "count": 3,
+    "formats": [
+      "SVG",
+      "PNG"
+    ],
+    "previews": [
+      "主场景等比例对照"
+    ]
+  },
+  "similarity": "unspecified"
+}

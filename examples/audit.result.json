@@ -1,0 +1,6 @@
+{
+  "version":"1.0","task":"audit","summary":"环屿示例的单色结构评审",
+  "assumptions":["按画布完整缩放，不裁边。"],
+  "concepts":[{"id":"A","name":"环屿","idea":"以弧线表达循环","structure":"两条旋转呼应的弧线","risks":["小尺寸需检查中间斜线在不同渲染器的可读性。"],"checks":[{"test":"单色轮廓","status":"pass","evidence":"两个路径使用同一填色，没有位图或文字依赖。"},{"test":"目标设备显示","status":"untested","evidence":"尚未取得目标设备截图。"}]}],
+  "artifacts":[],"limitations":["虚构案例，不代表真实品牌评审。"],"similarity":{"status":"not_run","limits":"本次只检查轮廓。"}
+}

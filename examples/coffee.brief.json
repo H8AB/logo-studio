@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "task": "explore",
+  "goal": "让远处能认出招牌，近处能发现岸线与杯口的关系",
+  "brand": {
+    "name": "栖岸",
+    "sector": "咖啡与烘焙",
+    "audience": "通勤与周末散步的人"
+  },
+  "applications": [
+    {
+      "scene": "纸杯印刷",
+      "material": "牛皮纸",
+      "size": {
+        "width": 45,
+        "unit": "mm"
+      }
+    },
+    {
+      "scene": "街角店招"
+    }
+  ],
+  "visual": {
+    "qualities": [
+      "亲切",
+      "现代",
+      "有呼吸感"
+    ],
+    "ideas": [
+      "杯口",
+      "岸线"
+    ],
+    "avoid": [
+      "咖啡豆套圆章"
+    ]
+  },
+  "delivery": {
+    "count": 3,
+    "formats": [
+      "SVG",
+      "PNG"
+    ],
+    "previews": [
+      "主场景等比例对照"
+    ]
+  },
+  "similarity": "unspecified"
+}

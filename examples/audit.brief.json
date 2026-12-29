@@ -1,0 +1,1 @@
+{"task":"audit","goal":"检查小图标适应性，不修改原稿。","applications":[{"scene":"网站图标","size":{"width":16,"unit":"px"}}],"iteration":{"base":"examples/orbit.svg"},"delivery":{"structured":true},"similarity":"skip"}
