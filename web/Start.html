@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>回风Logo设计 · 试一试</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f7f2;color:#133f37;margin:0;font:16px/1.55 system-ui,"PingFang SC",sans-serif}main{width:min(1080px,92%);margin:auto;padding:22px 0}
+header,section,nav,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #d3dad1;padding-bottom:14px}strong{font-size:19px}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}nav,footer{font-size:14px}
+h1{font-size:clamp(25px,3.5vw,41px);letter-spacing:-.04em;line-height:1.23;margin:27px 0 8px}p{margin:0 0 17px;color:#54665d}
+button,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #bfcfc4;border-radius:10px;padding:9px 14px;min-width:0}
+button{cursor:pointer}button:hover{border-color:#136858}button[aria-pressed=true],#copy{background:#144f41;color:white;border-color:#144f41}
+input{width:10em}article{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+article button{padding:0;overflow:hidden;text-align:left}article button[aria-pressed=true]{outline:2px solid #144f41;outline-offset:2px}
+article span{display:block;font-size:18px;padding:10px 16px}svg{display:block;width:100%;height:auto}
+#why{margin-bottom:14px;color:#133f37}#reply{border-top:1px solid #d3dad1;padding:17px 0 6px}#status{margin:10px 0;font-size:14px}footer{color:#596b62}textarea{width:100%;height:8em}.tools{justify-content:flex-start;gap:6px}
+@media(max-width:660px){body{font-size:14px}article{gap:7px}article span{font-size:14px;padding:8px 0;text-align:center}header nav{font-size:12px}button,input{padding:8px 10px}#reply{gap:8px}h1{margin-top:15px}}
+#zoom{margin:-2px 0 12px}#zoom summary{cursor:pointer;width:fit-content;padding:4px 0;color:#145642}#zoom svg{max-width:480px;margin:8px auto;border-radius:12px}
+</style>
+<main>
+<header><strong>回风Logo设计</strong><nav><a href="Studio.html">写我的需求</a><a href="Proof.html">检查已有标志</a></nav></header>
+<h1>哪一款更像你的店？</h1>
+<p>用虚构咖啡馆「栖岸」试一试。切换场景，看同一枚标志放大、缩小或反白后，什么最容易被记住。</p>
+<section><div class="tools" id="views"><button aria-pressed="true">纸杯</button><button aria-pressed="false">店招</button><button aria-pressed="false">纯图形</button><button id="dark" aria-pressed="false">深色底</button></div>
+<label>试排店名　<input id="brand" value="栖岸" maxlength="16" placeholder="留空只看图形"></label></section>
+<article id="cards" aria-label="选择设计方向"></article>
+<details id="zoom"><summary>放大查看选中款</summary><div id="detail"></div></details>
+<p id="why" aria-live="polite"></p>
+<section id="reply"><label>下一步　<input id="edit" placeholder="例如，线条更舒展" maxlength="120"></label>
+<div class="tools"><button id="save">保存图形 SVG</button><button id="copy">复制精修要求</button></div></section>
+<p id="status" role="status"></p><textarea id="fallback" readonly hidden aria-label="手动复制精修要求"></textarea>
+<footer>试排只改变文字。下载的是透明底单色示例图形，未包含店名。要做自己的原创标志，可直接告诉助手品牌和用途。此页在本机运行。</footer>
+</main>
+<script>
+const concepts=[
+ ['A','朝汐','半轮日出和一道波浪共用杯沿，近看有海岸的细节。缩得很小时，留意浪尖的间隙。',
+ '<path d="M18 45a32 32 0 0 1 64 0C60 51 44 26 18 45ZM7 56C40 26 57 69 93 49Q89 81 61 85H39Q12 80 7 56Z"/>'],
+ ['B','泊位','杯柄和码头拱洞共用一个开口，外轮廓最厚，适合远看。粗线条也让它显得更硬朗。',
+ '<path fill-rule="evenodd" d="M6 17H64A30 30 0 0 1 64 77H58Q53 84 45 84H21Q6 84 6 69ZM60 33V61H64A14 14 0 0 0 64 33ZM22 84H44V58A11 11 0 1 0 22 58Z"/>'],
+ ['C','风帆','两片向右扬起的帆，也像从杯中升起的热气。动感强，单独看时更容易联想到航海。',
+ '<path d="M12 57Q39 39 45 12Q53 38 35 57ZM43 57Q58 42 60 13Q63 37 86 57ZM7 65H93L70 85H30Z"/>']
+]
+const green='#103f35',cream='#fff7e5'
+const mark=(i,x,y,w,c)=>'<g transform="translate('+x+' '+y+') scale('+w/100+')" fill="'+c+'">'+concepts[i][3]+'</g>'
+const vector=i=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512">'+mark(i,0,0,100,green)+'</svg>'
+function scene(i,v,d,name){
+ const ink=d?cream:green, paper=d?green:cream
+ const size=v===0?90:108
+ const label=name?'<text x="160" y="'+(v===0?213:221)+'" fill="'+ink+'" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="'+Math.min(19,(v===0?113:182)/Array.from(name).length)+'" font-weight="600">'+name.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')+'</text>':''
+ let bg='<rect width="320" height="292" fill="#e4e5d9"/><path fill="#d1d8c8" d="M0 0H211L0 219Z"/>'
+ if(v===2)return '<rect width="320" height="292" fill="'+paper+'"/>'+mark(i,75,61,170,ink)
+ if(v===0)bg+='<ellipse cx="174" cy="257" rx="83" ry="8" fill="#16352c" opacity=".13"/><path d="M70 57H250L226 248Q160 261 94 248Z" fill="'+paper+'"/><path d="M70 57H94L115 251L94 248Z" fill="#1c281e" opacity=".09"/><path d="M62 66V53H68L74 35Q160 29 246 35L252 53H258V66Z" fill="#263631"/><path d="M68 53H252" stroke="#607369" stroke-width="2"/>'
+ else bg+='<path d="M74 0V55M246 0V55" stroke="#233a30" stroke-width="6"/><rect x="43" y="56" width="250" height="205" rx="6" fill="#133a29" opacity=".14"/><rect x="35" y="46" width="250" height="205" rx="6" fill="'+paper+'"/><rect x="44" y="55" width="232" height="187" rx="2" fill="none" stroke="'+ink+'"/>'
+ return bg+mark(i,160-size/2,148-size/2-(name?10:0),size,ink)+label
+}
+// UI
+const $=id=>document.getElementById(id)
+let view=0,selected=0,dark=false
+const tabs=Array.from($('views').children).slice(0,3)
+const cards=concepts.map(([id,title],i)=>{
+ const b=document.createElement('button')
+ b.onclick=()=>{selected=i;render()}
+ $('cards').append(b)
+ return b
+})
+function clear(){ $('fallback').hidden=true;$('status').textContent='' }
+function render(){
+ clear()
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',view===i))
+ $('dark').setAttribute('aria-pressed',dark)
+ $('brand').disabled=view===2
+ cards.forEach((b,i)=>{
+  b.setAttribute('aria-pressed',i===selected)
+  b.innerHTML='<svg viewBox="0 0 320 292" aria-hidden="true">'+scene(i,view,dark,$('brand').value.trim())+'</svg><span>'+concepts[i][0]+'　'+concepts[i][1]+'</span>'
+ })
+ $('detail').innerHTML='<svg viewBox="0 0 320 292" role="img" aria-label="选中款大图">'+scene(selected,view,dark,$('brand').value.trim())+'</svg>'
+ $('why').textContent=concepts[selected][1]+'　'+concepts[selected][2]
+ $('copy').textContent='复制 '+concepts[selected][0]+' 的精修要求'
+}
+tabs.forEach((b,i)=>b.onclick=()=>{view=i;render()})
+$('dark').onclick=()=>{dark=!dark;render()}
+$('brand').oninput=render
+$('edit').oninput=clear
+$('save').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([vector(selected)],{type:'image/svg+xml'}))
+ a.download='coffee-'+concepts[selected][0]+'.svg'
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('copy').onclick=async()=>{
+ const [id,title,idea]=concepts[selected]
+ const name=view!==2?$('brand').value.trim():''
+ const txt='以示例 '+id+'「'+title+'」为基础，'+(name?'搭配文字「'+name+'」。':'只看图形。')+idea+'请'+($('edit').value.trim()||'保留外轮廓，让负空间更清晰')+'。在'+(dark?'深色':'浅色')+tabs[view].textContent+'上给出原稿和精修稿的同尺寸对照。原始图形如下。\n'+vector(selected)
+ $('fallback').value=txt
+ try{await navigator.clipboard.writeText(txt);$('status').textContent='已复制，粘贴到助手即可继续。图形已包含，无须再上传。'}
+ catch{$('fallback').hidden=false;$('fallback').select();$('status').textContent='浏览器未允许自动复制，请复制下方文字和图形代码。'}
+}
+render()
+</script></html>
